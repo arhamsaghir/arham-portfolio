@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arham Saghir — Footer</title>
+    <meta name="description" content="Footer for Arham Saghir's portfolio.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0C0C10;
+            --bg-card: #141418;
+            --bg-hover: #1C1C22;
+            --text-primary: #E8E6DF;
+            --text-muted: #7A7872;
+            --text-faint: #3E3D3A;
+            --accent: #C8FF57;
+            --accent-dim: rgba(200, 255, 87, 0.12);
+            --border: rgba(232, 230, 223, 0.07);
+            --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-primary);
+            font-family: 'DM Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ==============================================
+           FOOTER
+        ============================================== */
+        .site-footer {
+            width: 100%;
+            border-top: 1px solid var(--border);
+        }
+
+        /* CREDIT LINE */
+        .footer-credit {
+            text-align: center;
+            padding: 40px 6vw 0;
+        }
+
+        .credit-text {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 300;
+            font-size: 13px;
+            color: var(--text-faint);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .credit-star {
+            color: var(--accent);
+            opacity: 0.6;
+            font-size: 10px;
+        }
+
+        /* MAIN FOOTER ROW */
+        .footer-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 32px 6vw;
+        }
+
+        /* Left — Copyright */
+        .footer-copyright {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            font-size: 12px;
+            color: var(--text-faint);
+        }
+
+        /* Center — Logo */
+        .footer-logo {
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--text-primary);
+            transition: border-color 0.25s ease;
+            cursor: pointer;
+        }
+
+        .footer-logo:hover {
+            border-color: var(--accent);
+        }
+
+        /* Right — Links */
+        .footer-links {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        .footer-link {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            font-size: 12px;
+            color: var(--text-faint);
+            transition: color 0.25s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--text-muted);
+        }
+
+        .footer-sep {
+            font-size: 12px;
+            color: var(--text-faint);
+            margin: 0 10px;
+            user-select: none;
+        }
+
+        /* ==============================================
+           SCROLL-TO-TOP BUTTON
+        ============================================== */
+        .scroll-top {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text-muted);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 900;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease,
+                border-color 0.25s ease,
+                color 0.25s ease,
+                transform 0.25s ease;
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .scroll-top:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .footer-row {
+                flex-direction: column;
+                gap: 24px;
+                text-align: center;
+                padding: 32px 24px;
+            }
+
+            .footer-copyright {
+                order: 3;
+            }
+
+            .footer-logo {
+                order: 1;
+            }
+
+            .footer-links {
+                order: 2;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Spacer to test scroll-to-top visibility -->
+    <div style="height: 150vh; display: flex; align-items: center; justify-content: center;">
+        <span style="font-family: 'DM Sans', sans-serif; color: var(--text-faint); font-size: 11px; letter-spacing: 0.1em;">↓ Scroll down to see the footer</span>
+    </div>
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+    <footer class="site-footer">
+
+        <!-- Credit Line -->
+        <div class="footer-credit">
+            <span class="credit-text">
+                <span class="credit-star">✦</span>
+                Designed & built by Arham Saghir
+                <span class="credit-star">✦</span>
+            </span>
+        </div>
+
+        <!-- Main Footer Row -->
+        <div class="footer-row">
+            <div class="footer-copyright">© 2025 Arham Saghir. All rights reserved.</div>
+
+            <div class="footer-logo" id="footer-logo" title="Back to top">AS</div>
+
+            <nav class="footer-links">
+                <a href="#" class="footer-link">Privacy</a>
+                <span class="footer-sep">·</span>
+                <a href="https://github.com/arhamsaghir" target="_blank" class="footer-link">GitHub</a>
+                <span class="footer-sep">·</span>
+                <a href="https://linkedin.com/in/arhamsaghir" target="_blank" class="footer-link">LinkedIn</a>
+            </nav>
+        </div>
+    </footer>
+
+    <!-- Scroll-to-Top Button -->
+    <button class="scroll-top" id="scroll-top" aria-label="Scroll to top">↑</button>
+
+    <script>
+        (() => {
+            'use strict';
+
+            const scrollBtn = document.getElementById('scroll-top');
+            const footerLogo = document.getElementById('footer-logo');
+
+            // Show/hide scroll-to-top
+            window.addEventListener('scroll', () => {
+                scrollBtn.classList.toggle('show', window.scrollY > 300);
+            }, { passive: true });
+
+            // Smooth scroll to top
+            function goTop() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            scrollBtn.addEventListener('click', goTop);
+            footerLogo.addEventListener('click', goTop);
+        })();
+    </script>
+</body>
+
+</html>

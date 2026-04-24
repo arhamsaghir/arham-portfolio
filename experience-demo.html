@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arham Saghir — Work Experience</title>
+    <meta name="description" content="Professional experience and career timeline of Arham Saghir.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&family=JetBrains+Mono:wght@400&family=Syne:wght@500;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ==============================================
+           DESIGN TOKENS
+        ============================================== */
+        :root {
+            --bg: #0C0C10;
+            --bg-card: #141418;
+            --bg-hover: #1C1C22;
+            --text-primary: #E8E6DF;
+            --text-muted: #7A7872;
+            --text-faint: #3E3D3A;
+            --accent: #C8FF57;
+            --accent-dim: rgba(200, 255, 87, 0.12);
+            --border: rgba(232, 230, 223, 0.07);
+
+            --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+            --ease-float: cubic-bezier(0.45, 0, 0.55, 1);
+        }
+
+        /* ==============================================
+           RESET & BASE
+        ============================================== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-primary);
+            font-family: 'DM Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* ==============================================
+           SECTION SHELL
+        ============================================== */
+        .experience-section {
+            position: relative;
+            padding: 160px 0 120px;
+            width: 100%;
+        }
+
+        .experience-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 48px;
+        }
+
+        /* ==============================================
+           SECTION HEADER
+        ============================================== */
+        .section-header {
+            margin-bottom: 80px;
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s var(--ease-entrance), transform 0.7s var(--ease-entrance);
+        }
+
+        .section-header.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-label {
+            display: block;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-faint);
+            margin-bottom: 14px;
+        }
+
+        .section-heading {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--text-primary);
+            line-height: 1.1;
+        }
+
+        /* ==============================================
+           TIMELINE STRUCTURE
+        ============================================== */
+        .timeline {
+            position: relative;
+            padding-left: 72px;
+            /* 32px line position + 40px content offset */
+        }
+
+        /* Vertical line */
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 32px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        /* Animated progress line that fills as you scroll */
+        .timeline-progress {
+            position: absolute;
+            left: 32px;
+            top: 0;
+            width: 2px;
+            height: 0;
+            background: linear-gradient(to bottom, var(--accent), rgba(200, 255, 87, 0.2));
+            transition: height 0.1s linear;
+            z-index: 1;
+        }
+
+        /* ==============================================
+           TIMELINE ENTRY
+        ============================================== */
+        .timeline-entry {
+            position: relative;
+            padding-bottom: 56px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 56px;
+
+            /* Scroll entrance */
+            opacity: 0;
+            transform: translateX(30px);
+            transition: opacity 0.7s var(--ease-entrance), transform 0.7s var(--ease-entrance);
+        }
+
+        .timeline-entry:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .timeline-entry.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ==============================================
+           TIMELINE DOT
+        ============================================== */
+        .timeline-dot {
+            position: absolute;
+            left: -49px;
+            /* Calculated: -(72px padding - 32px line + half of 10px dot + 1px border) */
+            top: 4px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: 2px solid var(--accent);
+            background: var(--bg);
+            z-index: 2;
+            transition: background 0.3s ease, transform 0.4s var(--ease-entrance), box-shadow 0.3s ease;
+        }
+
+        .timeline-dot.active {
+            background: var(--accent);
+            box-shadow: 0 0 12px rgba(200, 255, 87, 0.3);
+            animation: dotPulse 0.4s var(--ease-entrance);
+        }
+
+        @keyframes dotPulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.4);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* ==============================================
+           ENTRY CONTENT
+        ============================================== */
+        .entry-date {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            font-size: 12px;
+            color: var(--text-faint);
+            letter-spacing: 0.08em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .entry-role {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .entry-company-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .entry-company {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .entry-type-badge {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 3px 8px;
+            border-radius: 3px;
+            color: var(--text-muted);
+        }
+
+        /* ==============================================
+           BULLET POINTS
+        ============================================== */
+        .entry-points {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .entry-point {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 300;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* Custom accent dash bullet */
+        .entry-point::before {
+            content: '';
+            display: block;
+            width: 4px;
+            min-width: 4px;
+            height: 1px;
+            background: var(--accent);
+            margin-top: 0.85em;
+            /* Vertically center with first line of text */
+            flex-shrink: 0;
+        }
+
+        /* Hover highlight on individual bullet */
+        .entry-point {
+            transition: color 0.25s ease;
+        }
+
+        .entry-point:hover {
+            color: var(--text-primary);
+        }
+
+        /* ==============================================
+           RESPONSIVE
+        ============================================== */
+        @media (max-width: 768px) {
+            .experience-section {
+                padding: 100px 0 80px;
+            }
+
+            .experience-container {
+                padding: 0 24px;
+            }
+
+            .timeline {
+                padding-left: 52px;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-progress {
+                left: 20px;
+            }
+
+            .timeline-dot {
+                left: -40px;
+            }
+
+            .entry-role {
+                font-size: 1.15rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Scroll spacer for testing reveal -->
+    <div style="height: 55vh; display: flex; align-items: center; justify-content: center;">
+        <span
+            style="font-family: 'JetBrains Mono', monospace; color: var(--text-faint); font-size: 11px; letter-spacing: 0.1em;">↓
+            SCROLL TO REVEAL</span>
+    </div>
+
+    <!-- ==========================================
+         WORK EXPERIENCE / TIMELINE SECTION
+    =========================================== -->
+    <section class="experience-section" id="experience">
+        <div class="experience-container">
+
+            <!-- Header -->
+            <div class="section-header" id="section-header">
+                <span class="section-label">— EXPERIENCE</span>
+                <h2 class="section-heading">Where I've worked</h2>
+            </div>
+
+            <!-- Timeline -->
+            <div class="timeline" id="timeline">
+                <div class="timeline-progress" id="timeline-progress"></div>
+
+                <!-- Entry 1 -->
+                <div class="timeline-entry" id="entry-1">
+                    <div class="timeline-dot" id="dot-1"></div>
+                    <div class="entry-date">Jun 2024 – Present</div>
+                    <h3 class="entry-role">ML Engineer Intern</h3>
+                    <div class="entry-company-row">
+                        <span class="entry-company">[Company Name]</span>
+                        <span class="entry-type-badge">Full-time</span>
+                    </div>
+                    <ul class="entry-points">
+                        <li class="entry-point">Fine-tuned LLaMA 3 on domain-specific datasets, achieving 23%
+                            improvement in task-specific accuracy over baseline</li>
+                        <li class="entry-point">Built a RAG pipeline with LangChain + Pinecone handling 10K+ daily
+                            queries</li>
+                        <li class="entry-point">Deployed models to AWS SageMaker with auto-scaling inference endpoints
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Entry 2 -->
+                <div class="timeline-entry" id="entry-2">
+                    <div class="timeline-dot" id="dot-2"></div>
+                    <div class="entry-date">Sep 2023 – May 2024</div>
+                    <h3 class="entry-role">AI Research Assistant</h3>
+                    <div class="entry-company-row">
+                        <span class="entry-company">[University / Lab]</span>
+                        <span class="entry-type-badge">Research</span>
+                    </div>
+                    <ul class="entry-points">
+                        <li class="entry-point">Researched multi-modal generative models for image-text alignment</li>
+                        <li class="entry-point">Published findings contributing to a workshop paper on RLHF techniques
+                        </li>
+                        <li class="entry-point">Maintained codebase of 15K+ lines for experiment reproducibility</li>
+                    </ul>
+                </div>
+
+                <!-- Entry 3 -->
+                <div class="timeline-entry" id="entry-3">
+                    <div class="timeline-dot" id="dot-3"></div>
+                    <div class="entry-date">Jan 2023 – Present</div>
+                    <h3 class="entry-role">Freelance AI Developer</h3>
+                    <div class="entry-company-row">
+                        <span class="entry-company">Independent</span>
+                        <span class="entry-type-badge">Freelance</span>
+                    </div>
+                    <ul class="entry-points">
+                        <li class="entry-point">Delivered 8+ AI projects for clients across e-commerce, EdTech,
+                            healthcare</li>
+                        <li class="entry-point">Built custom chatbots, recommendation engines, and computer vision tools
+                        </li>
+                        <li class="entry-point">Consistent 5-star feedback, 100% project completion rate</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Extra scroll room -->
+    <div style="height: 40vh;"></div>
+
+    <script>
+        (() => {
+            'use strict';
+
+            /* ==========================================
+               INTERSECTION OBSERVER — Scroll Reveals
+            ========================================== */
+            const observerOpts = {
+                root: null,
+                rootMargin: '0px 0px -60px 0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    const el = entry.target;
+
+                    // Section header
+                    if (el.id === 'section-header') {
+                        el.classList.add('visible');
+                        obs.unobserve(el);
+                        return;
+                    }
+
+                    // Timeline entries — staggered reveal + dot activation
+                    if (el.classList.contains('timeline-entry')) {
+                        const delay = parseInt(el.dataset.revealDelay) || 0;
+                        setTimeout(() => {
+                            el.classList.add('visible');
+
+                            // Activate the dot with a slight extra delay for dramatic effect
+                            const dot = el.querySelector('.timeline-dot');
+                            if (dot) {
+                                setTimeout(() => {
+                                    dot.classList.add('active');
+                                }, 200);
+                            }
+                        }, delay);
+                        obs.unobserve(el);
+                    }
+                });
+            }, observerOpts);
+
+            // Set staggered delays
+            const header = document.getElementById('section-header');
+            const entries = document.querySelectorAll('.timeline-entry');
+
+            entries.forEach((entry, i) => {
+                entry.dataset.revealDelay = i * 120;
+            });
+
+            observer.observe(header);
+            entries.forEach(entry => observer.observe(entry));
+
+            /* ==========================================
+               TIMELINE PROGRESS LINE — Scroll-driven
+            ========================================== */
+            const timeline = document.getElementById('timeline');
+            const progressLine = document.getElementById('timeline-progress');
+
+            function updateProgress() {
+                if (!timeline || !progressLine) return;
+
+                const rect = timeline.getBoundingClientRect();
+                const viewportH = window.innerHeight;
+
+                // How far into the timeline the viewport center has scrolled
+                const timelineTop = rect.top;
+                const timelineHeight = rect.height;
+                const scrollPoint = viewportH * 0.5;
+
+                if (timelineTop > scrollPoint) {
+                    // Haven't reached the timeline yet
+                    progressLine.style.height = '0px';
+                } else if (timelineTop + timelineHeight < scrollPoint) {
+                    // Scrolled past the entire timeline
+                    progressLine.style.height = timelineHeight + 'px';
+                } else {
+                    // Currently scrolling through the timeline
+                    const progress = scrollPoint - timelineTop;
+                    progressLine.style.height = Math.min(progress, timelineHeight) + 'px';
+                }
+
+                requestAnimationFrame(updateProgress);
+            }
+
+            requestAnimationFrame(updateProgress);
+
+        })();
+    </script>
+</body>
+
+</html>

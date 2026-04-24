@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arham Saghir — Contact</title>
+    <meta name="description" content="Get in touch with Arham Saghir for AI & ML projects.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&family=JetBrains+Mono:wght@400&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0C0C10;
+            --bg-card: #141418;
+            --bg-hover: #1C1C22;
+            --text-primary: #E8E6DF;
+            --text-muted: #7A7872;
+            --text-faint: #3E3D3A;
+            --accent: #C8FF57;
+            --accent-dim: rgba(200,255,87,0.12);
+            --border: rgba(232,230,223,0.07);
+            --ease-entrance: cubic-bezier(0.16,1,0.3,1);
+            --ease-exit: cubic-bezier(0.7,0,0.84,0);
+            --ease-float: cubic-bezier(0.45,0,0.55,1);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-primary);
+            font-family: 'DM Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* SECTION */
+        .contact-section {
+            position: relative;
+            padding: 160px 0 120px;
+            border-top: 1px solid var(--border);
+        }
+
+        .contact-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 48px;
+            display: flex;
+            gap: 80px;
+            align-items: flex-start;
+        }
+
+        /* LEFT COLUMN */
+        .left-col {
+            width: 55%;
+            position: relative;
+        }
+
+        .section-label {
+            display: block;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-faint);
+            margin-bottom: 14px;
+        }
+
+        .contact-heading {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            color: var(--text-primary);
+            line-height: 1.05;
+            margin-bottom: 28px;
+        }
+
+        .contact-heading .accent-word {
+            color: var(--accent);
+            display: block;
+        }
+
+        .contact-sub {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 300;
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.75;
+            max-width: 400px;
+            margin-bottom: 48px;
+        }
+
+        /* CONTACT INFO ROWS */
+        .info-rows { display: flex; flex-direction: column; gap: 24px; margin-bottom: 48px; }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .info-icon {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+
+        .info-icon svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--text-faint);
+            fill: none;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .info-label {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-faint);
+            width: 72px;
+            flex-shrink: 0;
+        }
+
+        .info-value {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            font-size: 14px;
+            color: var(--text-primary);
+            position: relative;
+            transition: color 0.25s ease;
+        }
+
+        .info-value::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s var(--ease-entrance);
+        }
+
+        .info-row:hover .info-value { color: var(--accent); }
+        .info-row:hover .info-value::after { width: 100%; }
+
+        /* SOCIAL ICONS */
+        .social-row { display: flex; gap: 12px; }
+
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: border-color 0.25s ease, color 0.25s ease;
+            color: var(--text-muted);
+        }
+
+        .social-btn svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .social-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* AVAILABILITY CARD */
+        .availability-card {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-top: 48px;
+        }
+
+        .avail-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #4ADE80;
+            box-shadow: 0 0 6px #4ADE80;
+            animation: pulse-avail 2s var(--ease-float) infinite;
+        }
+
+        @keyframes pulse-avail {
+            0%, 100% { box-shadow: 0 0 6px #4ADE80; }
+            50% { box-shadow: 0 0 12px #4ADE80, 0 0 4px #4ADE80; }
+        }
+
+        .avail-text {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* RIGHT COLUMN — FORM */
+        .right-col { width: 45%; }
+
+        .form-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 36px 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* FLOATING LABEL GROUP */
+        .field-group {
+            position: relative;
+            margin-bottom: 32px;
+        }
+
+        .field-group:last-of-type { margin-bottom: 36px; }
+
+        .field-input,
+        .field-select,
+        .field-textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-primary);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            font-size: 1rem;
+            padding: 12px 0;
+            outline: none;
+            transition: border-color 0.25s ease;
+            -webkit-appearance: none;
+        }
+
+        .field-textarea { resize: vertical; min-height: 100px; }
+
+        .field-select {
+            cursor: pointer;
+            color: var(--text-faint);
+        }
+
+        .field-select.has-value { color: var(--text-primary); }
+
+        .field-input:focus,
+        .field-select:focus,
+        .field-textarea:focus {
+            border-bottom-color: var(--accent);
+        }
+
+        .field-label {
+            position: absolute;
+            left: 0;
+            top: 12px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            font-size: 1rem;
+            color: var(--text-faint);
+            pointer-events: none;
+            transition: transform 0.25s ease, font-size 0.25s ease, color 0.25s ease;
+        }
+
+        .field-input:focus ~ .field-label,
+        .field-input:not(:placeholder-shown) ~ .field-label,
+        .field-textarea:focus ~ .field-label,
+        .field-textarea:not(:placeholder-shown) ~ .field-label,
+        .field-select:focus ~ .field-label,
+        .field-select.has-value ~ .field-label {
+            transform: translateY(-24px);
+            font-size: 11px;
+            color: var(--text-faint);
+        }
+
+        /* Focus accent on label */
+        .field-input:focus ~ .field-label,
+        .field-textarea:focus ~ .field-label,
+        .field-select:focus ~ .field-label {
+            color: var(--accent);
+        }
+
+        /* Line draw animation on focus */
+        .field-line {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s var(--ease-entrance), left 0.3s var(--ease-entrance);
+        }
+
+        .field-input:focus ~ .field-line,
+        .field-select:focus ~ .field-line,
+        .field-textarea:focus ~ .field-line {
+            width: 100%;
+            left: 0;
+        }
+
+        /* SUBMIT BUTTON */
+        .submit-btn {
+            width: 100%;
+            height: 52px;
+            background: var(--accent);
+            color: var(--bg);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: filter 0.2s ease, transform 0.15s ease;
+        }
+
+        .submit-btn:hover {
+            filter: brightness(0.9);
+            transform: translateY(-1px);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+            transition-duration: 0.1s;
+        }
+
+        .submit-arrow {
+            transition: transform 0.25s ease;
+            font-size: 14px;
+        }
+
+        .submit-btn:hover .submit-arrow {
+            transform: translateX(4px);
+        }
+
+        /* SUCCESS STATE */
+        .success-state {
+            position: absolute;
+            inset: 0;
+            background: var(--bg-card);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none;
+            transition: opacity 0.5s var(--ease-entrance), transform 0.5s var(--ease-entrance);
+            border-radius: 10px;
+        }
+
+        .success-state.show {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        .success-icon {
+            width: 40px;
+            height: 40px;
+            color: var(--accent);
+        }
+
+        .success-title {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .success-sub {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 300;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        /* SCROLL REVEAL */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s var(--ease-entrance), transform 0.8s var(--ease-entrance);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .contact-section { padding: 100px 0 80px; }
+            .contact-container {
+                padding: 0 24px;
+                flex-direction: column;
+                gap: 56px;
+            }
+            .left-col, .right-col { width: 100%; }
+            .form-card { padding: 28px 24px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div style="height: 55vh; display: flex; align-items: center; justify-content: center;">
+        <span style="font-family: 'JetBrains Mono', monospace; color: var(--text-faint); font-size: 11px; letter-spacing: 0.1em;">↓ SCROLL TO REVEAL</span>
+    </div>
+
+    <section class="contact-section" id="contact">
+        <div class="contact-container">
+
+            <!-- LEFT COLUMN -->
+            <div class="left-col reveal" id="left-reveal">
+                <span class="section-label">— GET IN TOUCH</span>
+
+                <h2 class="contact-heading">
+                    Let's build something
+                    <span class="accent-word">intelligent.</span>
+                </h2>
+
+                <p class="contact-sub">Whether it's a production AI system, a research collaboration, or just a conversation about the future of ML — my inbox is open.</p>
+
+                <div class="info-rows">
+                    <a href="mailto:arham@example.com" class="info-row">
+                        <div class="info-icon">
+                            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 7L2 7"/></svg>
+                        </div>
+                        <span class="info-label">Email</span>
+                        <span class="info-value">arham@example.com</span>
+                    </a>
+                    <a href="https://linkedin.com/in/arhamsaghir" target="_blank" class="info-row">
+                        <div class="info-icon">
+                            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                        </div>
+                        <span class="info-label">LinkedIn</span>
+                        <span class="info-value">linkedin.com/in/arhamsaghir</span>
+                    </a>
+                    <a href="https://github.com/arhamsaghir" target="_blank" class="info-row">
+                        <div class="info-icon">
+                            <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+                        </div>
+                        <span class="info-label">GitHub</span>
+                        <span class="info-value">github.com/arhamsaghir</span>
+                    </a>
+                </div>
+
+                <div class="social-row">
+                    <button class="social-btn" aria-label="GitHub">
+                        <svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+                    </button>
+                    <button class="social-btn" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                    </button>
+                    <button class="social-btn" aria-label="X / Twitter">
+                        <svg viewBox="0 0 24 24"><path d="M4 4l11.733 16H20L8.267 4H4zm0 16l6.5-6.5M20 4l-6.5 6.5"/></svg>
+                    </button>
+                </div>
+
+                <div class="availability-card">
+                    <div class="avail-dot"></div>
+                    <span class="avail-text">Available for projects</span>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN — FORM -->
+            <div class="right-col reveal" id="right-reveal">
+                <div class="form-card">
+                    <form id="contact-form" novalidate>
+
+                        <div class="field-group">
+                            <input type="text" class="field-input" id="name" placeholder=" " required autocomplete="name">
+                            <label class="field-label" for="name">Full Name</label>
+                            <div class="field-line"></div>
+                        </div>
+
+                        <div class="field-group">
+                            <input type="email" class="field-input" id="email" placeholder=" " required autocomplete="email">
+                            <label class="field-label" for="email">Email</label>
+                            <div class="field-line"></div>
+                        </div>
+
+                        <div class="field-group">
+                            <select class="field-select" id="project-type" required>
+                                <option value="" disabled selected hidden></option>
+                                <option value="ai-agent">AI Agent</option>
+                                <option value="llm-finetuning">LLM Fine-tuning</option>
+                                <option value="computer-vision">Computer Vision</option>
+                                <option value="mlops">MLOps</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <label class="field-label" for="project-type">Project Type</label>
+                            <div class="field-line"></div>
+                        </div>
+
+                        <div class="field-group">
+                            <textarea class="field-textarea" id="message" placeholder=" " rows="5" required></textarea>
+                            <label class="field-label" for="message">Message</label>
+                            <div class="field-line"></div>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            Send Message <span class="submit-arrow">→</span>
+                        </button>
+                    </form>
+
+                    <!-- Success State -->
+                    <div class="success-state" id="success-state">
+                        <svg class="success-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                        <div class="success-title">Message sent.</div>
+                        <div class="success-sub">I'll get back to you within 24 hours.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div style="height: 30vh;"></div>
+
+    <script>
+        (() => {
+            'use strict';
+
+            // Scroll reveal
+            const revealEls = document.querySelectorAll('.reveal');
+            const obs = new IntersectionObserver((entries, o) => {
+                entries.forEach((e, i) => {
+                    if (!e.isIntersecting) return;
+                    setTimeout(() => e.target.classList.add('visible'), i * 150);
+                    o.unobserve(e.target);
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+            revealEls.forEach(el => obs.observe(el));
+
+            // Select field — track value for floating label
+            const sel = document.getElementById('project-type');
+            sel.addEventListener('change', () => {
+                sel.classList.toggle('has-value', sel.value !== '');
+            });
+
+            // Form submission simulation
+            const form = document.getElementById('contact-form');
+            const success = document.getElementById('success-state');
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const btn = form.querySelector('.submit-btn');
+                btn.textContent = 'Sending…';
+                btn.disabled = true;
+                btn.style.opacity = '0.7';
+
+                setTimeout(() => {
+                    success.classList.add('show');
+                }, 800);
+            });
+        })();
+    </script>
+</body>
+
+</html>

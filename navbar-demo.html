@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Navigation Bar</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=JetBrains+Mono&family=Syne:wght@500;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            /* Design Tokens */
+            --bg: #0C0C10;
+            --bg-card: #141418;
+            --bg-hover: #1C1C22;
+            --text-primary: #E8E6DF;
+            --text-muted: #7A7872;
+            --text-faint: #3E3D3A;
+            --accent: #C8FF57;
+            --accent-dim: rgba(200, 255, 87, 0.12);
+            --border: rgba(232, 230, 223, 0.07);
+
+            /* Animation Easing */
+            --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+            --ease-float: cubic-bezier(0.45, 0, 0.55, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-primary);
+            font-family: 'DM Sans', sans-serif;
+            min-height: 200vh;
+            /* To demonstrate scroll behavior */
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* -------------------------------------
+           NAVIGATION BAR
+        -------------------------------------- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 48px;
+            background: transparent;
+            transition: background 0.4s ease, backdrop-filter 0.4s ease;
+            z-index: 1000;
+        }
+
+        .navbar.scrolled {
+            background: rgba(12, 12, 16, 0.88);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        /* --- Left: Logo Mark & Name --- */
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .logo-mark {
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--text-primary);
+            transition: border-color 0.25s ease;
+        }
+
+        .nav-left:hover .logo-mark {
+            border-color: var(--accent);
+        }
+
+        .logo-text {
+            font-family: 'Syne', sans-serif;
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+
+        .nav-left:hover .logo-text {
+            color: var(--text-primary);
+        }
+
+        /* --- Center: Links --- */
+        .nav-center {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-link {
+            position: relative;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            font-size: 13px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-link.active {
+            color: var(--text-primary);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 50%;
+        }
+
+        /* --- Right: CTA Button & Mobile Toggle --- */
+        .nav-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .cta-button {
+            padding: 12px 24px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            font-size: 13px;
+            color: var(--text-primary);
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            background-color: var(--accent-dim);
+        }
+
+        /* --- Mobile Hamburger --- */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 2px;
+            cursor: pointer;
+            z-index: 1001;
+            padding: 10px;
+            /* larger clickable area */
+            margin-right: -10px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 16px;
+            height: 3px;
+            background-color: var(--text-muted);
+            transition: transform 0.4s var(--ease-entrance), opacity 0.3s ease, background-color 0.3s ease;
+        }
+
+        .hamburger:hover span {
+            background-color: var(--text-primary);
+        }
+
+        .hamburger.open span {
+            background-color: var(--text-primary);
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(5px) rotate(45deg);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-5px) rotate(-45deg);
+        }
+
+        /* --- Mobile Menu Overlay --- */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: var(--bg);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 32px;
+            transform: translateX(100%);
+            transition: transform 0.5s var(--ease-entrance);
+            visibility: hidden;
+        }
+
+        .mobile-menu.open {
+            transform: translateX(0);
+            visibility: visible;
+        }
+
+        .mobile-link {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 48px;
+            color: var(--text-primary);
+            transition: color 0.3s ease, transform 0.3s var(--ease-entrance);
+        }
+
+        .mobile-link:hover,
+        .mobile-link.active {
+            color: var(--accent);
+            transform: translateX(10px);
+        }
+
+        /* -------------------------------------
+           RESPONSIVE DESIGN (< 768px)
+        -------------------------------------- */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 24px;
+            }
+
+            .nav-center {
+                display: none;
+            }
+
+            .nav-right .cta-button {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-left">
+            <div class="logo-mark">AS</div>
+            <div class="logo-text">Arham Saghir</div>
+        </a>
+
+        <div class="nav-center">
+            <a href="#work" class="nav-link active">Work</a>
+            <a href="#about" class="nav-link">About</a>
+            <a href="#process" class="nav-link">Process</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </div>
+
+        <div class="nav-right">
+            <button class="cta-button">Let's Talk</button>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Full-Screen Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="#work" class="mobile-link active">Work</a>
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#process" class="mobile-link">Process</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+        <button class="cta-button" style="display: block; margin-top: 24px;">Let's Talk</button>
+    </div>
+
+    <!-- Dummy spacer to test scroll effect -->
+    <div
+        style="height: 100vh; display: flex; align-items: center; justify-content: center; flex-direction: column; opacity: 0.5; text-align: center;">
+        <p style="font-family: 'Syne', sans-serif; font-size: 24px; margin-bottom: 16px;">Scroll down to test the navbar
+        </p>
+        <p style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--text-muted);">↓</p>
+    </div>
+
+    <script>
+        // --- Scroll Effect ---
+        const navbar = document.getElementById('navbar');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // --- Mobile Menu Toggle ---
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            const isOpen = hamburger.classList.contains('open');
+
+            if (!isOpen) {
+                hamburger.classList.add('open');
+                mobileMenu.classList.add('open');
+                document.body.style.overflow = 'hidden'; // Prevent background scroll
+            } else {
+                hamburger.classList.remove('open');
+                mobileMenu.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+        }
+
+        hamburger.addEventListener('click', toggleMenu);
+
+        // Close menu when clicking a link
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (hamburger.classList.contains('open')) {
+                    toggleMenu();
+                }
+            });
+        });
+
+        // Active Link Logic (Optional: Click to test active state)
+        const allNavLinks = document.querySelectorAll('.nav-link, .mobile-link');
+        allNavLinks.forEach(link => {
+            link.addEventListener('click', function (e) {
+                // Determine group (desktop or mobile)
+                const isMobile = this.classList.contains('mobile-link');
+                const group = isMobile ? document.querySelectorAll('.mobile-link') : document.querySelectorAll('.nav-link');
+
+                group.forEach(el => el.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+
+</html>

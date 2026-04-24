@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arham Saghir — Featured Projects</title>
+    <meta name="description" content="Featured AI & ML projects by Arham Saghir.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&family=JetBrains+Mono:wght@400&family=Syne:wght@500;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ==============================================
+           DESIGN TOKENS
+        ============================================== */
+        :root {
+            --bg: #0C0C10;
+            --bg-card: #141418;
+            --bg-hover: #1C1C22;
+            --text-primary: #E8E6DF;
+            --text-muted: #7A7872;
+            --text-faint: #3E3D3A;
+            --accent: #C8FF57;
+            --accent-dim: rgba(200, 255, 87, 0.12);
+            --border: rgba(232, 230, 223, 0.07);
+
+            --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+            --ease-float: cubic-bezier(0.45, 0, 0.55, 1);
+        }
+
+        /* ==============================================
+           RESET & BASE
+        ============================================== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-primary);
+            font-family: 'DM Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ==============================================
+           SECTION SHELL
+        ============================================== */
+        .projects-section {
+            position: relative;
+            padding: 160px 0 120px;
+            width: 100%;
+        }
+
+        .projects-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 48px;
+        }
+
+        /* ==============================================
+           SECTION HEADER
+        ============================================== */
+        .section-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 64px;
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s var(--ease-entrance), transform 0.7s var(--ease-entrance);
+        }
+
+        .section-header.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .header-left {}
+
+        .section-label {
+            display: block;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-faint);
+            margin-bottom: 14px;
+        }
+
+        .section-heading {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--text-primary);
+            line-height: 1.1;
+        }
+
+        .view-all {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            font-size: 13px;
+            color: var(--text-muted);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 2px;
+            transition: color 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .view-all::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--text-primary);
+            transition: width 0.4s var(--ease-entrance);
+        }
+
+        .view-all:hover {
+            color: var(--text-primary);
+        }
+
+        .view-all:hover::after {
+            width: 100%;
+        }
+
+        /* ==============================================
+           PROJECT GRID
+        ============================================== */
+        .project-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* Hero card spans full width */
+        .project-card.hero {
+            grid-column: 1 / -1;
+        }
+
+        /* ==============================================
+           CARD: ANATOMY
+        ============================================== */
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+
+            /* Scroll entrance */
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .project-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.8s var(--ease-entrance),
+                transform 0.8s var(--ease-entrance),
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(0) scale(1.01);
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        /* ==============================================
+           MOCKUP ZONE (top 60%)
+        ============================================== */
+        .mockup-zone {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .project-card.hero .mockup-zone {
+            height: 288px;
+            /* 60% of 480 */
+        }
+
+        .project-card.half .mockup-zone {
+            height: 192px;
+            /* 60% of 320 */
+        }
+
+        /* Colored background layer */
+        .mockup-bg {
+            position: absolute;
+            inset: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .project-card:hover .mockup-bg {
+            opacity: 1 !important;
+            /* JS sets base to 0.08, hover bumps perceived */
+        }
+
+        /* Decorative floating geometry */
+        .mockup-geo {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+        .mockup-geo.g1 {
+            width: 160px;
+            height: 160px;
+            top: 20%;
+            right: 12%;
+            animation: floatGeo 8s var(--ease-float) infinite;
+        }
+
+        .mockup-geo.g2 {
+            width: 80px;
+            height: 80px;
+            bottom: 15%;
+            left: 18%;
+            animation: floatGeo 6s var(--ease-float) infinite reverse;
+        }
+
+        .mockup-geo.g3 {
+            width: 40px;
+            height: 40px;
+            border-radius: 4px;
+            top: 30%;
+            left: 35%;
+            animation: floatGeo 10s var(--ease-float) infinite 1s;
+        }
+
+        @keyframes floatGeo {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            25% {
+                transform: translate(6px, -8px) rotate(3deg);
+            }
+
+            50% {
+                transform: translate(-4px, -14px) rotate(-2deg);
+            }
+
+            75% {
+                transform: translate(8px, -4px) rotate(1deg);
+            }
+        }
+
+        /* Type badge inside mockup zone */
+        .type-badge {
+            position: relative;
+            z-index: 2;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            font-size: 12px;
+            padding: 6px 14px;
+            border-radius: 4px;
+            border: 1px solid;
+            background: transparent;
+            letter-spacing: 0.02em;
+        }
+
+        /* Status indicator */
+        .status-dot {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            z-index: 2;
+        }
+
+        .status-dot-circle {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .status-dot-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        /* ==============================================
+           CONTENT ZONE (bottom 40%)
+        ============================================== */
+        .content-zone {
+            padding: 28px 32px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .project-number {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            font-size: 11px;
+            color: var(--text-faint);
+            margin-bottom: 8px;
+            letter-spacing: 0.04em;
+        }
+
+        .project-name {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            transition: color 0.3s ease;
+        }
+
+        .project-card.hero .project-name {
+            font-size: 1.6rem;
+        }
+
+        .project-card.half .project-name {
+            font-size: 1.2rem;
+        }
+
+        .project-desc {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 300;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 20px;
+            max-width: 580px;
+        }
+
+        .project-stack {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            font-size: 11px;
+            color: var(--text-faint);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .project-link {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: gap 0.25s ease, color 0.25s ease;
+            margin-top: auto;
+            /* push to bottom */
+        }
+
+        .project-link-arrow {
+            transition: transform 0.25s ease;
+            font-size: 14px;
+        }
+
+        .project-card:hover .project-link {
+            gap: 10px;
+        }
+
+        .project-card:hover .project-link-arrow {
+            transform: translateX(4px);
+        }
+
+        /* ==============================================
+           PER-PROJECT COLOR THEMING
+           (applied via inline CSS custom properties)
+        ============================================== */
+        .project-card[data-accent="lime"] {
+            --card-accent: #C8FF57;
+            --card-accent-bg: rgba(200, 255, 87, 0.08);
+            --card-accent-bg-hover: rgba(200, 255, 87, 0.16);
+        }
+
+        .project-card[data-accent="blue"] {
+            --card-accent: #57C8FF;
+            --card-accent-bg: rgba(87, 200, 255, 0.08);
+            --card-accent-bg-hover: rgba(87, 200, 255, 0.16);
+        }
+
+        .project-card[data-accent="orange"] {
+            --card-accent: #FF8557;
+            --card-accent-bg: rgba(255, 133, 87, 0.08);
+            --card-accent-bg-hover: rgba(255, 133, 87, 0.16);
+        }
+
+        /* Apply themed color to interactive elements */
+        .project-card .mockup-bg {
+            background: var(--card-accent-bg);
+        }
+
+        .project-card:hover .mockup-bg {
+            background: var(--card-accent-bg-hover);
+        }
+
+        .project-card:hover {
+            border-color: var(--card-accent);
+        }
+
+        .project-card:hover .project-name {
+            color: var(--card-accent);
+        }
+
+        .project-card .type-badge {
+            color: var(--card-accent);
+            border-color: var(--card-accent);
+        }
+
+        .project-card .project-link {
+            color: var(--card-accent);
+        }
+
+        .project-card .mockup-geo {
+            border-color: var(--card-accent);
+        }
+
+        .project-card .status-dot-circle {
+            background: var(--card-accent);
+            box-shadow: 0 0 8px var(--card-accent);
+        }
+
+        .project-card .status-dot-label {
+            color: var(--card-accent);
+        }
+
+        /* ==============================================
+           RESPONSIVE
+        ============================================== */
+        @media (max-width: 768px) {
+            .projects-section {
+                padding: 100px 0 80px;
+            }
+
+            .projects-container {
+                padding: 0 24px;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-card.hero .mockup-zone {
+                height: 200px;
+            }
+
+            .project-card.half .mockup-zone {
+                height: 180px;
+            }
+
+            .content-zone {
+                padding: 24px 20px;
+            }
+
+            .project-card.hero .project-name {
+                font-size: 1.3rem;
+            }
+
+            .project-card.half .project-name {
+                font-size: 1.15rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Scroll spacer for testing reveal -->
+    <div style="height: 55vh; display: flex; align-items: center; justify-content: center;">
+        <span
+            style="font-family: 'JetBrains Mono', monospace; color: var(--text-faint); font-size: 11px; letter-spacing: 0.1em;">↓
+            SCROLL TO REVEAL</span>
+    </div>
+
+    <!-- ==========================================
+         FEATURED PROJECTS SECTION
+    =========================================== -->
+    <section class="projects-section" id="work">
+        <div class="projects-container">
+
+            <!-- Header -->
+            <div class="section-header" id="section-header">
+                <div class="header-left">
+                    <span class="section-label">— WORK</span>
+                    <h2 class="section-heading">Featured Projects</h2>
+                </div>
+                <a href="#" class="view-all">View All Work →</a>
+            </div>
+
+            <!-- Grid -->
+            <div class="project-grid">
+
+                <!-- PROJECT 1 — Buddy AI (Hero) -->
+                <article class="project-card hero" data-accent="lime" id="card-1">
+                    <div class="mockup-zone">
+                        <div class="mockup-bg"></div>
+                        <div class="mockup-geo g1"></div>
+                        <div class="mockup-geo g2"></div>
+                        <div class="mockup-geo g3"></div>
+                        <span class="type-badge">Flagship Product</span>
+                        <div class="status-dot">
+                            <span class="status-dot-circle"></span>
+                            <span class="status-dot-label">In Development</span>
+                        </div>
+                    </div>
+                    <div class="content-zone">
+                        <span class="project-number">01 —</span>
+                        <h3 class="project-name">Buddy AI</h3>
+                        <p class="project-desc">An emotionally intelligent AI companion that adapts to user personality,
+                            built on fine-tuned LLMs with long-term memory.</p>
+                        <p class="project-stack">Python · LangChain · GPT-4 · Pinecone · FastAPI · React</p>
+                        <a href="#" class="project-link">Case Study <span class="project-link-arrow">→</span></a>
+                    </div>
+                </article>
+
+                <!-- PROJECT 2 — Vision Agent (Half) -->
+                <article class="project-card half" data-accent="blue" id="card-2">
+                    <div class="mockup-zone">
+                        <div class="mockup-bg"></div>
+                        <div class="mockup-geo g1"></div>
+                        <div class="mockup-geo g2"></div>
+                        <span class="type-badge">Computer Vision System</span>
+                        <div class="status-dot">
+                            <span class="status-dot-circle"></span>
+                            <span class="status-dot-label">Completed</span>
+                        </div>
+                    </div>
+                    <div class="content-zone">
+                        <span class="project-number">02 —</span>
+                        <h3 class="project-name">Vision Agent</h3>
+                        <p class="project-desc">Real-time video analysis pipeline that detects objects, tracks motion
+                            patterns, and generates natural language summaries.</p>
+                        <p class="project-stack">PyTorch · YOLOv8 · OpenCV · FastAPI · WebSocket</p>
+                        <a href="#" class="project-link">View Project <span class="project-link-arrow">→</span></a>
+                    </div>
+                </article>
+
+                <!-- PROJECT 3 — GenFlow (Half) -->
+                <article class="project-card half" data-accent="orange" id="card-3">
+                    <div class="mockup-zone">
+                        <div class="mockup-bg"></div>
+                        <div class="mockup-geo g1"></div>
+                        <div class="mockup-geo g3"></div>
+                        <span class="type-badge">MLOps Platform</span>
+                        <div class="status-dot">
+                            <span class="status-dot-circle"></span>
+                            <span class="status-dot-label">Open Source</span>
+                        </div>
+                    </div>
+                    <div class="content-zone">
+                        <span class="project-number">03 —</span>
+                        <h3 class="project-name">GenFlow</h3>
+                        <p class="project-desc">A workflow orchestration tool for machine learning pipelines — automates
+                            training, evaluation, and model deployment to cloud.</p>
+                        <p class="project-stack">Python · Airflow · Docker · AWS · Weights & Biases</p>
+                        <a href="#" class="project-link">GitHub <span class="project-link-arrow">→</span></a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Extra scroll room -->
+    <div style="height: 30vh;"></div>
+
+    <script>
+        (() => {
+            'use strict';
+
+            /* ==========================================
+               INTERSECTION OBSERVER — Scroll Reveals
+            ========================================== */
+            const observerOpts = {
+                root: null,
+                rootMargin: '0px 0px -40px 0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+
+                    const el = entry.target;
+
+                    if (el.id === 'section-header') {
+                        el.classList.add('visible');
+                        obs.unobserve(el);
+                        return;
+                    }
+
+                    // Cards — staggered reveal
+                    if (el.classList.contains('project-card')) {
+                        const delay = el.dataset.revealDelay || 0;
+                        setTimeout(() => {
+                            el.classList.add('visible');
+                        }, delay);
+                        obs.unobserve(el);
+                    }
+                });
+            }, observerOpts);
+
+            // Set staggered delays
+            const header = document.getElementById('section-header');
+            const card1 = document.getElementById('card-1');
+            const card2 = document.getElementById('card-2');
+            const card3 = document.getElementById('card-3');
+
+            card1.dataset.revealDelay = 0;
+            card2.dataset.revealDelay = 150;
+            card3.dataset.revealDelay = 300;
+
+            observer.observe(header);
+            observer.observe(card1);
+            observer.observe(card2);
+            observer.observe(card3);
+
+            /* ==========================================
+               CARD — Mouse-follow parallax on mockup geo
+            ========================================== */
+            document.querySelectorAll('.project-card').forEach(card => {
+                const geos = card.querySelectorAll('.mockup-geo');
+
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;  // -0.5 to 0.5
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+                    geos.forEach((geo, i) => {
+                        const depth = (i + 1) * 6;
+                        geo.style.transform = `translate(${x * depth}px, ${y * depth}px)`;
+                    });
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    geos.forEach(geo => {
+                        geo.style.transition = 'transform 0.5s var(--ease-entrance)';
+                        geo.style.transform = 'translate(0, 0)';
+                        setTimeout(() => { geo.style.transition = ''; }, 500);
+                    });
+                });
+            });
+
+        })();
+    </script>
+</body>
+
+</html>

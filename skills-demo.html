@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arham Saghir — Skills & Tech Stack</title>
+    <meta name="description" content="Skills and technology stack of Arham Saghir, ML & GenAI Developer.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500&family=JetBrains+Mono:wght@400&family=Syne:wght@500;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ==============================================
+           DESIGN TOKENS
+        ============================================== */
+        :root {
+            --bg: #0C0C10;
+            --bg-card: #141418;
+            --bg-hover: #1C1C22;
+            --text-primary: #E8E6DF;
+            --text-muted: #7A7872;
+            --text-faint: #3E3D3A;
+            --accent: #C8FF57;
+            --accent-dim: rgba(200, 255, 87, 0.12);
+            --border: rgba(232, 230, 223, 0.07);
+
+            --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+            --ease-float: cubic-bezier(0.45, 0, 0.55, 1);
+        }
+
+        /* ==============================================
+           RESET & BASE
+        ============================================== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-primary);
+            font-family: 'DM Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* ==============================================
+           SECTION LAYOUT
+        ============================================== */
+        .skills-section {
+            position: relative;
+            padding: 160px 0 0;
+            width: 100%;
+        }
+
+        .skills-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 48px;
+            margin-bottom: 120px;
+        }
+
+        /* ==============================================
+           SECTION HEADER
+        ============================================== */
+        .section-header {
+            margin-bottom: 72px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s var(--ease-entrance), transform 0.8s var(--ease-entrance);
+        }
+
+        .section-header.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-label {
+            display: block;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-faint);
+            margin-bottom: 14px;
+        }
+
+        .section-heading {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--text-primary);
+            line-height: 1.1;
+        }
+
+        /* ==============================================
+           DUAL-ZONE LAYOUT
+        ============================================== */
+        .skills-content {
+            display: flex;
+            gap: 80px;
+            align-items: flex-start;
+        }
+
+        /* ==============================================
+           ZONE A — CORE EXPERTISE (Custom SVG Bars)
+        ============================================== */
+        .zone-a {
+            width: 55%;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .zone-a-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-faint);
+            margin-bottom: 32px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .skill-row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: opacity 0.7s var(--ease-entrance), transform 0.7s var(--ease-entrance);
+        }
+
+        .skill-row.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .skill-index {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--text-faint);
+            width: 20px;
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .skill-label {
+            width: 160px;
+            min-width: 160px;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.3;
+            transition: color 0.25s ease;
+        }
+
+        .skill-row:hover .skill-label {
+            color: var(--text-primary);
+        }
+
+        .skill-bar-track {
+            flex-grow: 1;
+            height: 4px;
+            background: var(--bg-card);
+            border-radius: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-bar-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0%;
+            background: var(--accent);
+            border-radius: 2px;
+            transition: width 1.4s var(--ease-entrance);
+        }
+
+        /* Subtle glow pulse on the bar tip */
+        .skill-bar-fill::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            right: -1px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+            opacity: 0;
+            filter: blur(4px);
+            transition: opacity 0.4s ease 1.2s;
+        }
+
+        .skill-row.visible .skill-bar-fill::after {
+            opacity: 0.6;
+            animation: pulseGlow 2s var(--ease-float) infinite 1.6s;
+        }
+
+        @keyframes pulseGlow {
+
+            0%,
+            100% {
+                opacity: 0.6;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.2;
+                transform: scale(1.8);
+            }
+        }
+
+        .skill-value {
+            width: 44px;
+            min-width: 44px;
+            text-align: right;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 400;
+            font-size: 13px;
+            color: var(--text-primary);
+            /* Counter animation handled by JS */
+        }
+
+        /* ==============================================
+           ZONE B — TOOLS & TECHNOLOGIES (Icon Grid)
+        ============================================== */
+        .zone-b {
+            width: 45%;
+        }
+
+        .zone-b-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-faint);
+            margin-bottom: 32px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .tool-cell {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            cursor: default;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            /* Scroll entrance state */
+            opacity: 0;
+            transform: scale(0.88) translateY(12px);
+        }
+
+        .tool-cell.visible {
+            animation: cellAppear 0.5s var(--ease-entrance) forwards;
+        }
+
+        /* Hover: accent border + subtle lift + glow */
+        .tool-cell:hover {
+            border-color: var(--accent);
+            background: var(--bg-hover);
+            transform: translateY(-2px) scale(1);
+            box-shadow: 0 0 20px rgba(200, 255, 87, 0.04);
+        }
+
+        /* Subtle radial shine on hover */
+        .tool-cell::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 8px;
+            background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(200, 255, 87, 0.06) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .tool-cell:hover::before {
+            opacity: 1;
+        }
+
+        .tool-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(62, 61, 58, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 11px;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+            letter-spacing: 0.02em;
+            transition: background 0.2s ease;
+        }
+
+        .tool-cell:hover .tool-icon {
+            background: var(--accent-dim);
+        }
+
+        .tool-name {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            font-size: 11px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            transition: color 0.2s ease;
+        }
+
+        .tool-cell:hover .tool-name {
+            color: var(--text-primary);
+        }
+
+        @keyframes cellAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.88) translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* ==============================================
+           BOTTOM TICKER
+        ============================================== */
+        .ticker-wrapper {
+            width: 100%;
+            overflow: hidden;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 18px 0;
+            white-space: nowrap;
+            mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+        }
+
+        .ticker-track {
+            display: inline-flex;
+            width: max-content;
+            animation: tickerScroll 30s linear infinite;
+        }
+
+        .ticker-wrapper:hover .ticker-track {
+            animation-play-state: paused;
+        }
+
+        .ticker-item {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            font-size: 13px;
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+            display: inline-flex;
+            align-items: center;
+            gap: 0;
+            transition: color 0.2s ease;
+        }
+
+        .ticker-item:hover {
+            color: var(--accent);
+        }
+
+        .ticker-dot {
+            display: inline-block;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: var(--text-faint);
+            margin: 0 16px;
+            flex-shrink: 0;
+        }
+
+        @keyframes tickerScroll {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* ==============================================
+           RESPONSIVE
+        ============================================== */
+        @media (max-width: 1024px) {
+            .skills-content {
+                flex-direction: column;
+                gap: 72px;
+                align-items: stretch;
+            }
+
+            .zone-a,
+            .zone-b {
+                width: 100%;
+            }
+
+            .tools-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .skills-section {
+                padding-top: 100px;
+            }
+
+            .skills-container {
+                padding: 0 24px;
+            }
+
+            .tools-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .skill-label {
+                width: 120px;
+                min-width: 120px;
+                font-size: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .tools-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .skill-index {
+                display: none;
+            }
+
+            .skill-label {
+                width: 100px;
+                min-width: 100px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Scroll spacer for testing -->
+    <div style="height: 65vh; display: flex; align-items: center; justify-content: center;">
+        <span
+            style="font-family: 'JetBrains Mono', monospace; color: var(--text-faint); font-size: 11px; letter-spacing: 0.1em;">↓
+            SCROLL TO REVEAL</span>
+    </div>
+
+    <!-- ==========================================
+         SKILLS & TECH STACK SECTION
+    =========================================== -->
+    <section class="skills-section" id="skills">
+        <div class="skills-container">
+
+            <div class="section-header" id="section-header">
+                <span class="section-label">— SKILLS</span>
+                <h2 class="section-heading">What I work with</h2>
+            </div>
+
+            <div class="skills-content">
+
+                <!-- ZONE A: Core Expertise -->
+                <div class="zone-a" id="zone-a">
+                    <div class="zone-a-label">Core Expertise</div>
+
+                    <div class="skill-row" data-value="92">
+                        <span class="skill-index">01</span>
+                        <span class="skill-label">Machine Learning</span>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="92"></div>
+                        </div>
+                        <span class="skill-value" data-target="92">0%</span>
+                    </div>
+
+                    <div class="skill-row" data-value="88">
+                        <span class="skill-index">02</span>
+                        <span class="skill-label">Generative AI / LLMs</span>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="88"></div>
+                        </div>
+                        <span class="skill-value" data-target="88">0%</span>
+                    </div>
+
+                    <div class="skill-row" data-value="95">
+                        <span class="skill-index">03</span>
+                        <span class="skill-label">Python & Frameworks</span>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="95"></div>
+                        </div>
+                        <span class="skill-value" data-target="95">0%</span>
+                    </div>
+
+                    <div class="skill-row" data-value="78">
+                        <span class="skill-index">04</span>
+                        <span class="skill-label">API & Backend Dev</span>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="78"></div>
+                        </div>
+                        <span class="skill-value" data-target="78">0%</span>
+                    </div>
+
+                    <div class="skill-row" data-value="71">
+                        <span class="skill-index">05</span>
+                        <span class="skill-label">MLOps & Deployment</span>
+                        <div class="skill-bar-track">
+                            <div class="skill-bar-fill" data-width="71"></div>
+                        </div>
+                        <span class="skill-value" data-target="71">0%</span>
+                    </div>
+                </div>
+
+                <!-- ZONE B: Tools & Technologies -->
+                <div class="zone-b" id="zone-b">
+                    <div class="zone-b-label">Tools & Technologies</div>
+
+                    <div class="tools-grid" id="tools-grid">
+                        <div class="tool-cell">
+                            <div class="tool-icon">Py</div>
+                            <div class="tool-name">PyTorch</div>
+                        </div>
+                        <div class="tool-cell">
+                            <div class="tool-icon">TF</div>
+                            <div class="tool-name">TensorFlow</div>
+                        </div>
+                        <div class="tool-cell">
+                            <div class="tool-icon">HF</div>
+                            <div class="tool-name">HuggingFace</div>
+                        </div>
+
+                        <div class="tool-cell">
+                            <div class="tool-icon">LC</div>
+                            <div class="tool-name">LangChain</div>
+                        </div>
+                        <div class="tool-cell">
+                            <div class="tool-icon">OA</div>
+                            <div class="tool-name">OpenAI API</div>
+                        </div>
+                        <div class="tool-cell">
+                            <div class="tool-icon">An</div>
+                            <div class="tool-name">Anthropic</div>
+                        </div>
+
+                        <div class="tool-cell">
+                            <div class="tool-icon">FA</div>
+                            <div class="tool-name">FastAPI</div>
+                        </div>
+                        <div class="tool-cell">
+                            <div class="tool-icon">Dk</div>
+                            <div class="tool-name">Docker</div>
+                        </div>
+                        <div class="tool-cell">
+                            <div class="tool-icon">AW</div>
+                            <div class="tool-name">AWS</div>
+                        </div>
+
+                        <div class="tool-cell">
+                            <div class="tool-icon">Pi</div>
+                            <div class="tool-name">Pinecone</div>
+                        </div>
+                        <div class="tool-cell">
+                            <div class="tool-icon">Ch</div>
+                            <div class="tool-name">ChromaDB</div>
+                        </div>
+                        <div class="tool-cell">
+                            <div class="tool-icon">WB</div>
+                            <div class="tool-name">Weights&amp;B</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- BOTTOM TICKER -->
+        <div class="ticker-wrapper" id="ticker">
+            <div class="ticker-track" id="ticker-track"></div>
+        </div>
+    </section>
+
+    <!-- Extra scroll room -->
+    <div style="height: 40vh;"></div>
+
+    <script>
+        (() => {
+            'use strict';
+
+            /* ==========================================
+               TICKER — Build dynamically for seamless loop
+            ========================================== */
+            const techs = [
+                'PyTorch', 'LangChain', 'HuggingFace', 'Stable Diffusion', 'FastAPI',
+                'OpenAI', 'Anthropic Claude', 'Pinecone', 'ChromaDB', 'FAISS',
+                'Ray', 'Weights & Biases', 'Docker', 'AWS SageMaker', 'Streamlit'
+            ];
+
+            const tickerTrack = document.getElementById('ticker-track');
+
+            function buildTickerSet() {
+                const frag = document.createDocumentFragment();
+                techs.forEach(name => {
+                    const span = document.createElement('span');
+                    span.className = 'ticker-item';
+                    span.textContent = name;
+                    frag.appendChild(span);
+
+                    const dot = document.createElement('span');
+                    dot.className = 'ticker-dot';
+                    dot.setAttribute('aria-hidden', 'true');
+                    frag.appendChild(dot);
+                });
+                return frag;
+            }
+
+            // Two copies for seamless infinite scroll
+            tickerTrack.appendChild(buildTickerSet());
+            tickerTrack.appendChild(buildTickerSet());
+
+            /* ==========================================
+               ANIMATED COUNTER (percentage numbers)
+            ========================================== */
+            function animateCounter(el, target, duration) {
+                const start = performance.now();
+                const update = (now) => {
+                    const elapsed = now - start;
+                    const progress = Math.min(elapsed / duration, 1);
+                    // Ease-out curve
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    const current = Math.round(eased * target);
+                    el.textContent = current + '%';
+                    if (progress < 1) requestAnimationFrame(update);
+                };
+                requestAnimationFrame(update);
+            }
+
+            /* ==========================================
+               INTERSECTION OBSERVER — Scroll Reveals
+            ========================================== */
+            const observerOpts = { root: null, rootMargin: '0px 0px -60px 0px', threshold: 0.1 };
+
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    const id = entry.target.id;
+
+                    // Section header
+                    if (id === 'section-header') {
+                        entry.target.classList.add('visible');
+                        obs.unobserve(entry.target);
+                    }
+
+                    // Zone A — bars + counters
+                    if (id === 'zone-a') {
+                        const rows = entry.target.querySelectorAll('.skill-row');
+                        rows.forEach((row, i) => {
+                            setTimeout(() => {
+                                row.classList.add('visible');
+                                // Animate the bar width
+                                const fill = row.querySelector('.skill-bar-fill');
+                                fill.style.width = fill.dataset.width + '%';
+                                // Animate the counter
+                                const valueEl = row.querySelector('.skill-value');
+                                animateCounter(valueEl, parseInt(valueEl.dataset.target), 1400);
+                            }, i * 120);
+                        });
+                        obs.unobserve(entry.target);
+                    }
+
+                    // Zone B — staggered grid
+                    if (id === 'zone-b') {
+                        const cells = entry.target.querySelectorAll('.tool-cell');
+                        cells.forEach((cell, i) => {
+                            cell.style.animationDelay = `${i * 0.04}s`;
+                            cell.classList.add('visible');
+                        });
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, observerOpts);
+
+            observer.observe(document.getElementById('section-header'));
+            observer.observe(document.getElementById('zone-a'));
+            observer.observe(document.getElementById('zone-b'));
+
+            /* ==========================================
+               TOOL CARD — Radial mouse-follow highlight
+            ========================================== */
+            document.querySelectorAll('.tool-cell').forEach(cell => {
+                cell.addEventListener('mousemove', (e) => {
+                    const rect = cell.getBoundingClientRect();
+                    const x = ((e.clientX - rect.left) / rect.width) * 100;
+                    const y = ((e.clientY - rect.top) / rect.height) * 100;
+                    cell.style.setProperty('--mx', x + '%');
+                    cell.style.setProperty('--my', y + '%');
+                });
+            });
+
+        })();
+    </script>
+</body>
+
+</html>

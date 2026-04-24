@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arham Saghir — Testimonials</title>
+    <meta name="description" content="Client testimonials and social proof for Arham Saghir.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@400&family=Syne:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* ==============================================
+           DESIGN TOKENS
+        ============================================== */
+        :root {
+            --bg: #0C0C10;
+            --bg-card: #141418;
+            --bg-hover: #1C1C22;
+            --text-primary: #E8E6DF;
+            --text-muted: #7A7872;
+            --text-faint: #3E3D3A;
+            --accent: #C8FF57;
+            --accent-dim: rgba(200, 255, 87, 0.12);
+            --border: rgba(232, 230, 223, 0.07);
+
+            --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+            --ease-float: cubic-bezier(0.45, 0, 0.55, 1);
+        }
+
+        /* ==============================================
+           RESET & BASE
+        ============================================== */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-primary);
+            font-family: 'DM Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* ==============================================
+           SECTION SHELL
+        ============================================== */
+        .testimonials-section {
+            position: relative;
+            padding: 160px 0 120px;
+            width: 100%;
+        }
+
+        .testimonials-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 48px;
+        }
+
+        /* ==============================================
+           SECTION HEADER
+        ============================================== */
+        .section-header {
+            margin-bottom: 72px;
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s var(--ease-entrance), transform 0.7s var(--ease-entrance);
+        }
+
+        .section-header.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-label {
+            display: block;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-faint);
+            margin-bottom: 14px;
+        }
+
+        .section-heading {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--text-primary);
+            line-height: 1.1;
+        }
+
+        /* ==============================================
+           CAROUSEL WRAPPER
+        ============================================== */
+        .carousel-area {
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s var(--ease-entrance), transform 0.8s var(--ease-entrance);
+        }
+
+        .carousel-area.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .carousel-viewport {
+            overflow: hidden;
+            width: 100%;
+            border-radius: 12px;
+        }
+
+        .carousel-track {
+            display: flex;
+            gap: 20px;
+            transition: transform 0.6s var(--ease-entrance);
+            will-change: transform;
+        }
+
+        /* ==============================================
+           TESTIMONIAL CARD
+        ============================================== */
+        .testimonial-card {
+            flex: 0 0 calc((100% - 40px) / 3);
+            /* 3 cards with 2 gaps */
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 36px 32px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: opacity 0.5s ease,
+                transform 0.5s var(--ease-entrance),
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+            cursor: default;
+        }
+
+        .testimonial-card.inactive {
+            opacity: 0.5;
+            transform: scale(0.97);
+        }
+
+        .testimonial-card.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Hover glow on active card */
+        .testimonial-card.active:hover {
+            border-color: rgba(200, 255, 87, 0.15);
+            box-shadow: 0 4px 32px rgba(200, 255, 87, 0.03);
+        }
+
+        /* ==============================================
+           QUOTE MARK
+        ============================================== */
+        .quote-mark {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 4rem;
+            color: var(--accent);
+            opacity: 0.6;
+            line-height: 1;
+            margin-bottom: 8px;
+            user-select: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .testimonial-card.active .quote-mark {
+            animation: breathe 4s var(--ease-float) infinite;
+        }
+
+        @keyframes breathe {
+
+            0%,
+            100% {
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 0.35;
+            }
+        }
+
+        /* ==============================================
+           QUOTE TEXT
+        ============================================== */
+        .quote-text {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 300;
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--text-muted);
+            line-height: 1.85;
+            margin-bottom: 28px;
+            flex-grow: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* ==============================================
+           AUTHOR ROW
+        ============================================== */
+        .author-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .author-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--bg-hover);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--text-primary);
+            flex-shrink: 0;
+            letter-spacing: 0.02em;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .testimonial-card.active:hover .author-avatar {
+            background: var(--accent-dim);
+            box-shadow: 0 0 0 2px rgba(200, 255, 87, 0.12);
+        }
+
+        .author-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            flex-grow: 1;
+            min-width: 0;
+        }
+
+        .author-name {
+            font-family: 'Syne', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .author-title {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            font-size: 12px;
+            color: var(--text-faint);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .author-stars {
+            display: flex;
+            gap: 2px;
+            flex-shrink: 0;
+        }
+
+        .star {
+            font-size: 12px;
+            color: var(--accent);
+            opacity: 0;
+            transform: scale(0.5);
+            transition: opacity 0.3s ease, transform 0.3s var(--ease-entrance);
+        }
+
+        .testimonial-card.active .star {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ==============================================
+           NAVIGATION + CONTROLS
+        ============================================== */
+        .carousel-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 48px;
+        }
+
+        .nav-arrow {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+        }
+
+        .nav-arrow:hover {
+            border-color: var(--text-primary);
+            color: var(--text-primary);
+        }
+
+        .nav-arrow:active {
+            background: var(--accent-dim);
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Progress dots */
+        .progress-dots {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .progress-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--text-faint);
+            transition: background 0.3s ease, width 0.3s var(--ease-entrance);
+        }
+
+        .progress-dot.active {
+            background: var(--accent);
+            width: 20px;
+            border-radius: 3px;
+        }
+
+        /* Auto-advance timer bar inside the active dot */
+        .progress-dot.active {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-dot.active::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0%;
+            background: rgba(12, 12, 16, 0.4);
+            border-radius: 3px;
+            animation: timerFill 4s linear forwards;
+        }
+
+        @keyframes timerFill {
+            from {
+                width: 0%;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        /* ==============================================
+           RESPONSIVE
+        ============================================== */
+        @media (max-width: 1024px) {
+            .testimonial-card {
+                flex: 0 0 calc((100% - 20px) / 2);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .testimonials-section {
+                padding: 100px 0 80px;
+            }
+
+            .testimonials-container {
+                padding: 0 24px;
+            }
+
+            .testimonial-card {
+                flex: 0 0 100%;
+            }
+
+            .carousel-viewport {
+                border-radius: 8px;
+            }
+
+            .testimonial-card {
+                padding: 28px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Scroll spacer for testing reveal -->
+    <div style="height: 55vh; display: flex; align-items: center; justify-content: center;">
+        <span
+            style="font-family: 'JetBrains Mono', monospace; color: var(--text-faint); font-size: 11px; letter-spacing: 0.1em;">↓
+            SCROLL TO REVEAL</span>
+    </div>
+
+    <!-- ==========================================
+         TESTIMONIALS SECTION
+    =========================================== -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="testimonials-container">
+
+            <!-- Header -->
+            <div class="section-header" id="section-header">
+                <span class="section-label">— WHAT THEY SAY</span>
+                <h2 class="section-heading">Client feedback</h2>
+            </div>
+
+            <!-- Carousel -->
+            <div class="carousel-area" id="carousel-area">
+                <div class="carousel-viewport" id="carousel-viewport">
+                    <div class="carousel-track" id="carousel-track">
+
+                        <!-- Card 1 -->
+                        <div class="testimonial-card" data-index="0">
+                            <div class="quote-mark">❝</div>
+                            <p class="quote-text">"Arham delivered a production-ready RAG chatbot in 3 weeks. The
+                                accuracy exceeded our expectations and the code was exceptionally clean and
+                                documented."</p>
+                            <div class="author-row">
+                                <div class="author-avatar">JP</div>
+                                <div class="author-info">
+                                    <span class="author-name">[Name Placeholder]</span>
+                                    <span class="author-title">CTO, [Company Placeholder]</span>
+                                </div>
+                                <div class="author-stars">
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="testimonial-card" data-index="1">
+                            <div class="quote-mark">❝</div>
+                            <p class="quote-text">"Working with Arham felt like having a senior ML engineer on the team.
+                                He understood our problem deeply before writing a single line of code."</p>
+                            <div class="author-row">
+                                <div class="author-avatar">SR</div>
+                                <div class="author-info">
+                                    <span class="author-name">[Name Placeholder]</span>
+                                    <span class="author-title">Product Manager, [Startup Placeholder]</span>
+                                </div>
+                                <div class="author-stars">
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="testimonial-card" data-index="2">
+                            <div class="quote-mark">❝</div>
+                            <p class="quote-text">"The computer vision pipeline Arham built reduced our manual review
+                                time by 70%. Shipped on time, zero issues."</p>
+                            <div class="author-row">
+                                <div class="author-avatar">MK</div>
+                                <div class="author-info">
+                                    <span class="author-name">[Name Placeholder]</span>
+                                    <span class="author-title">Operations Lead, [Company Placeholder]</span>
+                                </div>
+                                <div class="author-stars">
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                    <span class="star">★</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div class="carousel-controls">
+                    <button class="nav-arrow" id="nav-prev" aria-label="Previous testimonial">←</button>
+                    <div class="progress-dots" id="progress-dots">
+                        <div class="progress-dot active" data-dot="0"></div>
+                        <div class="progress-dot" data-dot="1"></div>
+                        <div class="progress-dot" data-dot="2"></div>
+                    </div>
+                    <button class="nav-arrow" id="nav-next" aria-label="Next testimonial">→</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Extra scroll room -->
+    <div style="height: 40vh;"></div>
+
+    <script>
+        (() => {
+            'use strict';
+
+            /* ==========================================
+               STATE
+            ========================================== */
+            const cards = document.querySelectorAll('.testimonial-card');
+            const track = document.getElementById('carousel-track');
+            const dots = document.querySelectorAll('.progress-dot');
+            const prevBtn = document.getElementById('nav-prev');
+            const nextBtn = document.getElementById('nav-next');
+            const viewport = document.getElementById('carousel-viewport');
+
+            let activeIndex = 0;
+            let autoTimer = null;
+            let isPaused = false;
+            const TOTAL = cards.length;
+            const AUTO_INTERVAL = 4000;
+
+            /* ==========================================
+               RENDER STATE
+            ========================================== */
+            function setActive(index) {
+                activeIndex = ((index % TOTAL) + TOTAL) % TOTAL;
+
+                // Card states
+                cards.forEach((card, i) => {
+                    const stars = card.querySelectorAll('.star');
+                    if (i === activeIndex) {
+                        card.classList.add('active');
+                        card.classList.remove('inactive');
+                        // Staggered star reveal
+                        stars.forEach((star, si) => {
+                            star.style.transitionDelay = `${si * 0.06}s`;
+                        });
+                    } else {
+                        card.classList.remove('active');
+                        card.classList.add('inactive');
+                        stars.forEach(star => {
+                            star.style.transitionDelay = '0s';
+                        });
+                    }
+                });
+
+                // Progress dots
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle('active', i === activeIndex);
+                });
+
+                // Track transform (mobile sliding)
+                updateTrackPosition();
+            }
+
+            function updateTrackPosition() {
+                // On mobile (single card view), shift the track
+                const viewportWidth = viewport.offsetWidth;
+                const cardWidth = cards[0].offsetWidth;
+                const gap = 20;
+
+                // If all 3 fit, no sliding needed
+                const totalNeeded = (cardWidth * TOTAL) + (gap * (TOTAL - 1));
+                if (totalNeeded <= viewportWidth + 2) {
+                    track.style.transform = 'translateX(0)';
+                    return;
+                }
+
+                // Center the active card in the viewport
+                const offset = activeIndex * (cardWidth + gap);
+                const centerOffset = (viewportWidth - cardWidth) / 2;
+                let shift = -(offset - centerOffset);
+
+                // Clamp so we don't overshoot
+                const maxShift = 0;
+                const minShift = -(totalNeeded - viewportWidth);
+                shift = Math.max(minShift, Math.min(maxShift, shift));
+
+                track.style.transform = `translateX(${shift}px)`;
+            }
+
+            /* ==========================================
+               NAVIGATION
+            ========================================== */
+            function next() {
+                setActive(activeIndex + 1);
+                resetAutoAdvance();
+            }
+
+            function prev() {
+                setActive(activeIndex - 1);
+                resetAutoAdvance();
+            }
+
+            nextBtn.addEventListener('click', next);
+            prevBtn.addEventListener('click', prev);
+
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') next();
+                if (e.key === 'ArrowLeft') prev();
+            });
+
+            // Click on dot
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    setActive(parseInt(dot.dataset.dot));
+                    resetAutoAdvance();
+                });
+            });
+
+            /* ==========================================
+               AUTO-ADVANCE
+            ========================================== */
+            function startAutoAdvance() {
+                stopAutoAdvance();
+                autoTimer = setInterval(() => {
+                    if (!isPaused) next();
+                }, AUTO_INTERVAL);
+            }
+
+            function stopAutoAdvance() {
+                if (autoTimer) {
+                    clearInterval(autoTimer);
+                    autoTimer = null;
+                }
+            }
+
+            function resetAutoAdvance() {
+                startAutoAdvance();
+                // Restart timer animation on active dot
+                dots.forEach(dot => {
+                    dot.classList.remove('active');
+                });
+                // Force reflow to restart the CSS animation
+                void viewport.offsetWidth;
+                dots[activeIndex].classList.add('active');
+            }
+
+            // Pause on hover
+            const carouselArea = document.getElementById('carousel-area');
+
+            carouselArea.addEventListener('mouseenter', () => {
+                isPaused = true;
+            });
+
+            carouselArea.addEventListener('mouseleave', () => {
+                isPaused = false;
+            });
+
+            /* ==========================================
+               TOUCH SWIPE SUPPORT (mobile)
+            ========================================== */
+            let touchStartX = 0;
+            let touchEndX = 0;
+
+            viewport.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+                isPaused = true;
+            }, { passive: true });
+
+            viewport.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchStartX - touchEndX;
+                if (Math.abs(diff) > 50) {
+                    if (diff > 0) next();
+                    else prev();
+                }
+                isPaused = false;
+            }, { passive: true });
+
+            /* ==========================================
+               SCROLL REVEAL
+            ========================================== */
+            const observerOpts = {
+                root: null,
+                rootMargin: '0px 0px -60px 0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+
+                    if (entry.target.id === 'section-header') {
+                        entry.target.classList.add('visible');
+                        obs.unobserve(entry.target);
+                    }
+
+                    if (entry.target.id === 'carousel-area') {
+                        entry.target.classList.add('visible');
+                        // Initialize carousel state after reveal
+                        setTimeout(() => {
+                            setActive(0);
+                            startAutoAdvance();
+                        }, 400);
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, observerOpts);
+
+            observer.observe(document.getElementById('section-header'));
+            observer.observe(carouselArea);
+
+            /* ==========================================
+               RESIZE HANDLER
+            ========================================== */
+            let resizeTimeout;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(() => {
+                    updateTrackPosition();
+                }, 100);
+            });
+
+        })();
+    </script>
+</body>
+
+</html>
