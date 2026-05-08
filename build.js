@@ -156,16 +156,6 @@ for (const sec of sections) {
     }
 }
 
-// Get cursor HTML (prepend to body)
-const cursorParts = extractParts('cursor-polish-demo.html');
-const cursorHTML = `
-    <!-- Global: Custom Cursor + Progress Bar -->
-    <div class="cursor-dot" id="cursor-dot"></div>
-    <div class="cursor-ring" id="cursor-ring"></div>
-    <div class="scroll-progress" id="scroll-progress"></div>
-    <div class="page-transition-bar" id="page-transition-bar"></div>
-`;
-
 // Build final HTML
 const finalHTML = `<!DOCTYPE html>
 <html lang="en">
