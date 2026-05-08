@@ -80,6 +80,7 @@ function fixIDs(html, js, prefix) {
     return { html, js };
 }
 
+if (require.main === module) {
 // ========================================
 // MAIN ASSEMBLY
 // ========================================
@@ -358,3 +359,6 @@ ${allJS}
 
 fs.writeFileSync(path.join(DIR, 'index.html'), finalHTML, 'utf-8');
 console.log(`\n✅ index.html written (${(finalHTML.length / 1024).toFixed(1)} KB)`);
+}
+
+module.exports = { cleanCSS };
