@@ -349,10 +349,6 @@
             display: flex;
             align-items: center;
             border-top: 1px solid var(--border);
-            background-image:
-                radial-gradient(ellipse 60% 50% at 65% 50%, rgba(200, 255, 87, 0.03) 0%, transparent 65%),
-                repeating-linear-gradient(to right, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 80px),
-                repeating-linear-gradient(to bottom, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 80px);
         }
 
         .hero-container {
@@ -2793,7 +2789,94 @@
         }
     
 
+/* ============ CURSOR ============ */
 
+
+        /
+
+        .demo-page {
+            min-height: 300vh;
+            padding: 120px 6vw;
+        }
+
+        .demo-hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+            text-align: center;
+            position: relative;
+        }
+
+        .demo-hero h1 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            line-height: 1.05;
+        }
+
+        .demo-hero p {
+            font-weight: 300;
+            font-size: 1rem;
+            color: var(--text-muted);
+            max-width: 420px;
+            line-height: 1.7;
+        }
+
+        .demo-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .demo-btn {
+            padding: 12px 28px;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            background: transparent;
+            color: var(--text-primary);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            cursor: none;
+            transition: border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .demo-btn:hover {
+            border-color: var(--accent);
+            background: var(--accent-dim);
+        }
+
+        .demo-section {
+            padding: 80px 0;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .demo-section h2 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        .demo-section p {
+            font-weight: 300;
+            color: var(--text-muted);
+            line-height: 1.75;
+            margin-bottom: 12px;
+        }
+
+        .demo-section a {
+            color: var(--accent);
+            border-bottom: 1px solid rgba(200, 255, 87, 0.3);
+            transition: border-color 0.25s ease;
+        }
+
+        .demo-section a:hover {
+            border-color: var(--accent);
+        }
     
 
     </style>
@@ -2817,8 +2900,8 @@
 
         <div class="nav-center">
             <a href="#work" class="nav-link active">Work</a>
-            <a href="#skills" class="nav-link">Skills</a>
-            <a href="#experience" class="nav-link">Experience</a>
+            <a href="#experience" class="nav-link">About</a>
+            <a href="#skills" class="nav-link">Process</a>
             <a href="#contact" class="nav-link">Contact</a>
         </div>
 
@@ -2835,13 +2918,19 @@
     <!-- Mobile Full-Screen Menu -->
     <div class="mobile-menu" id="mobile-menu">
         <a href="#work" class="mobile-link active">Work</a>
-        <a href="#skills" class="mobile-link">Skills</a>
-        <a href="#experience" class="mobile-link">Experience</a>
+        <a href="#experience" class="mobile-link">About</a>
+        <a href="#skills" class="mobile-link">Process</a>
         <a href="#contact" class="mobile-link">Contact</a>
         <button class="cta-button" style="display: block; margin-top: 24px;">Let's Talk</button>
     </div>
 
-
+    <!-- Dummy spacer to test scroll effect -->
+    <div
+        style="height: 100vh; display: flex; align-items: center; justify-content: center; flex-direction: column; opacity: 0.5; text-align: center;">
+        <p style="font-family: 'Syne', sans-serif; font-size: 24px; margin-bottom: 16px;">Scroll down to test the navbar
+        </p>
+        <p style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--text-muted);">↓</p>
+    </div>
 
 <section class="hero-section">
         <div class="hero-container">
@@ -2919,6 +3008,7 @@
         </div>
     </section>
 
+<!-- Scroll spacer for testing -->
 
     <!-- ==========================================
          SKILLS & TECH STACK SECTION
@@ -3051,7 +3141,9 @@
         </div>
     </section>
 
+    <!-- Extra scroll room -->
 
+<!-- Scroll spacer for testing reveal -->
 
     <!-- ==========================================
          FEATURED PROJECTS SECTION
@@ -3142,7 +3234,9 @@
         </div>
     </section>
 
+    <!-- Extra scroll room -->
 
+<!-- Scroll spacer for testing reveal -->
 
     <!-- ==========================================
          WORK EXPERIENCE / TIMELINE SECTION
@@ -3218,7 +3312,9 @@
         </div>
     </section>
 
+    <!-- Extra scroll room -->
 
+<!-- Scroll spacer for testing reveal -->
 
     <!-- ==========================================
          TESTIMONIALS SECTION
@@ -3319,6 +3415,7 @@
         </div>
     </section>
 
+    <!-- Extra scroll room -->
 
 <section class="contact-section" id="contact">
         <div class="contact-container">
@@ -3431,6 +3528,11 @@
 
         </div>
     </section>
+
+<!-- Spacer to test scroll-to-top visibility -->
+    <div style="height: 150vh; display: flex; align-items: center; justify-content: center;">
+        <span style="font-family: 'DM Sans', sans-serif; color: var(--text-faint); font-size: 11px; letter-spacing: 0.1em;">↓ Scroll down to see the footer</span>
+    </div>
 
     <!-- ==========================================
          FOOTER
